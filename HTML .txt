@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyLoop</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f0f4f8;
+        color: #333;
+    }
+    header {
+        background: #4a90e2;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    header h1 { margin: 0; font-size: 2rem; }
+    header p { margin: 5px 0 0 0; font-style: italic; }
+    .container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .login-form input {
+        width: 100%; padding: 12px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;
+    }
+    .login-form button {
+        width: 100%; padding: 12px; background: #4a90e2; border: none; color: white; font-size: 1rem; border-radius: 6px; cursor: pointer;
+    }
+    .login-form button:hover { background: #357ABD; }
+    .dashboard { display: none; }
+    .dashboard h2 { text-align: center; }
+    .profile {
+        background: #e6f0ff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    .sections {
+        display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+    }
+    .section {
+        flex: 1 1 200px; background: #f7f9fc; padding: 20px; border-radius: 8px; text-align: center; cursor: pointer; transition: 0.3s;
+    }
+    .section:hover { background: #e0eafc; }
+    .section h3 { margin-top: 0; }
+    .section p { margin-bottom: 0; }
+    .points { margin-top: 10px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>StudyLoop</h1>
+    <p>LearnSmarterNotHarder</p>
+</header>
+
+<div class="container">
+
+    <div class="login-form">
+        <h2>Login</h2>
+        <input type="email" id="email" placeholder="Teams E-Mail-Adresse">
+        <input type="password" id="password" placeholder="Passwort">
+        <button onclick="login()">Einloggen</button>
+        <p style="font-size:0.9rem; color:#555;">(Simulierter Login)</p>
+    </div>
+
+    <div class="dashboard">
+        <h2>Willkommen, <span id="userName"></span>!</h2>
+
+        <div class="profile">
+            <p>Punkte für Klausuren: <span id="pointsKlausur">0</span></p>
+            <p>Punkte für Nachhilfe: <span id="pointsNachhilfe">0</span></p>
+        </div>
+
+        <div class="sections">
+            <div class="section" onclick="goToKlausuren()">
+                <h3>Klausuren</h3>
+                <p>Hier kannst du alte Klausuren hochladen und Punkte sammeln.</p>
+            </div>
+            <div class="section" onclick="goToNachhilfe()">
+                <h3>Nachhilfe</h3>
+                <p>Hier kannst du Nachhilfe geben oder bekommen.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="klausuren" style="display:none;">
+        <h2>Klausuren-Bereich</h2>
+        <p>Hier kannst du simuliert Klausuren hochladen und Punkte bekommen.</p>
+        <button onclick="addKlausurPoint()">Hochladen & Punkt bekommen</button>
+        <p><button onclick="backToDashboard()">Zurück</button></p>
+    </div>
+
+    <div class="container" id="nachhilfe" style="display:none;">
+        <h2>Nachhilfe-Bereich</h2>
+        <p>Hier kannst du simuliert Nachhilfe geben oder nehmen.</p>
+        <button onclick="addNachhilfePoint()">Nachhilfe gegeben → Punkt bekommen</button>
+        <p><button onclick="backToDashboard()">Zurück</button></p>
+    </div>
+
+</div>
+
+<script>
+    let pointsKlausur = 0;
+    let pointsNachhilfe = 0;
+
+    function login() {
+        let email = document.getElementById('email').value;
+        let password = document.getElementById('password').value;
+        if(email && password){
+            document.querySelector('.login-form').style.display = 'none';
+            document.querySelector('.dashboard').style.display = 'block';
+            document.getElementById('userName').textContent = email.split('@')[0];
+        } else {
+            alert("Bitte beide Felder ausfüllen!");
+        }
+    }
+
+    function goToKlausuren(){
+        document.querySelector('.dashboard').style.display = 'none';
+        document.getElementById('klausuren').style.display = 'block';
+    }
+
+    function goToNachhilfe(){
+        document.querySelector('.dashboard').style.display = 'none';
+        document.getElementById('nachhilfe').style.display = 'block';
+    }
+
+    function backToDashboard(){
+        document.getElementById('klausuren').style.display = 'none';
+        document.getElementById('nachhilfe').style.display = 'none';
+        document.querySelector('.dashboard').style.display = 'block';
+    }
+
+    function addKlausurPoint(){
+        pointsKlausur++;
+        document.getElementById('pointsKlausur').textContent = pointsKlausur;
+        alert("Punkt für Klausur bekommen!");
+    }
+
+    function addNachhilfePoint(){
+        pointsNachhilfe++;
+        document.getElementById('pointsNachhilfe').textContent = pointsNachhilfe;
+        alert("Punkt für Nachhilfe bekommen!");
+    }
+</script>
+
+</body>
+</html>
